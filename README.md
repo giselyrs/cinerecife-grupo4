@@ -38,7 +38,10 @@ Projeto final da disciplina Laboratório de Programação 2026.2 — Profª Rafa
 Cada integrante escreve, com as próprias palavras, como funcionam as funções pelas quais foi responsável e uma decisão que tomou (por exemplo, por que usou um set ali). Mínimo de 1 parágrafo por integrante.
 
 ### Nome do integrante — funções: exemplo_1(), exemplo_2()
-(texto)
+Gisely Rocha - funções: exibir_menu(), listar_filme(filmes), cadastrar_filme(filmes)
+Letícia Rocha - funções: remover_filmes(), buscar_filmes()
+Julia Beatriz - funções: vender_ingressos(), cancelar_venda()
+Juan Felipe - funções: relatorio_bilheteria(), bomboniere()
 
 ## Exemplo de uso
 (Cole aqui um trecho da saída do terminal de uma venda completa.)
