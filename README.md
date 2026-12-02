@@ -5,7 +5,7 @@ Projeto final da disciplina Laboratório de Programação 2026.2 — Profª Rafa
 ## Grupo X
 
 | Integrante | Matrícula | Usuário GitHub | Funções sob sua responsabilidade |
-| Gisely Rocha Souto | 71773867423 |---| exibir_menu, listar_filmes, cadastrar_filme |
+| Gisely Rocha Souto | 71773867423 | giselysouto-dev | exibir_menu, listar_filmes, cadastrar_filme |
 | Letícia Rocha de Sena | 258506 | leticiarocha-dev | remover_filmes, buscar_filmes |
 | Julia Beatriz | 259629 | beatrizjulia550-ctrl | vender_ingressos, cancelar_venda |
 | Juan Felipe | 260260 | juanfelipe4-dev | relatorio_bilheteria, bomboniere |
