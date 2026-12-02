@@ -6,9 +6,9 @@ Projeto final da disciplina Laboratório de Programação 2026.2 — Profª Rafa
 
 | Integrante | Matrícula | Usuário GitHub | Funções sob sua responsabilidade |
 | Gisely Rocha Souto | 71773867423 |---| exibir_menu, listar_filmes, cadastrar_filme |
-| Letícia Rocha de Sena | 258506 |---|---|
-| Julia Beatriz | 259629 |---|---|
-| Juan Felipe | 260260 |---|---|
+| Letícia Rocha de Sena | 258506 | remover_filmes, buscar_filmes
+| Julia Beatriz | 259629 | vender_ingressos, cancelar_venda
+| Juan Felipe | 260260 | relatorio_bilheteria, bomboniere
 
 - Líder: Gisely Rocha
 - Variante (pela matrícula do(a) líder): 2-3 — R$ 32,00, terça-feira, 25%, 50 assentos, Documentário
