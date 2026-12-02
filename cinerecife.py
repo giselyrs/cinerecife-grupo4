@@ -39,9 +39,61 @@ def listar_filmes():    # organiza os títulos em ordem alfabética
         print("Sessão", sessao)
         print("Assentos disponíveis", livres)
 
+# para cadastrar os filmes
+def cadastrar_filme():
+    print("===== CADASTRAR FILME =====")
+    codigo = int(input("Digite o código do filme desejado: ")
+    titulo = input("Digite o título do filme desejado: ")
+    genero = input("Digite o gênero do filme desejado: ")
+    classificacao = int(input("Digite a classificação do filme: ")
+    duracao = int(input("Digite a duração do filme (em minutos): ")
+# código não pode se repetir, então, para verificar se já existe:
+    for filme in filmes:
+        if filme["codigo"] == codigo:
+            print("Esse código já está registrado em um filme")
+    return        # para encerrar a função, caso exista esse código repetido
+                  # o título não pode ficar vazio, então é preciso fazer verificação
+    if titulo.strip() == "":        # a função "strip" remove espaços em branco, do começo ao final
+        print("O título não pode ficar vazio!")
+        return
+    # validar classificação:
+    if classificacao not in CLASSIFICACOES_VALIDAS:        # para verificar se está dentro da tupla
+        print("Classificação inválida")
+        return
+    # verificar duração do tempo:
+    if duracao < 60 or duracao > 240:
+        print("A duração deve ser entre 60 a 240 minutos")
+        return
+    # verificar quantidades de sessões:
+    qtd_sessoes = int(input("Quantas sessões o filme terá?"))
+    if qtd_sessoes < 1 or qtd_sessoes > 4:
+        print("O filme deve ter de 1 a 4 sessões!")
+        return
+    # guardar horários das sessões:
+    sessões_lista = []        # lista vazia
+    for i in range(qtd_sessoes):
+        horario = input(f"Digite o horário da sessão {i + 1} (HH:MM): ")
+        sessoes_lista.append(horario)
+    # adicionar o horário na nossa lista
+    sessoes = tuple(sessoes_lista)        # transformar a lista em tupla, para não alterar mais os elementos
+    ocupados = {}        # dicionário vazio?
+    for sessao in sessoes:
+        ocupados[sessao] = set()
+    novo filme = {
+        "codigo" : codigo,
+        "titulo" : titulo,
+        "genero" : genero,
+        "classificacao" : classificacao,
+        "duracao" : duracao,
+        "sessoes" : sessoes,
+        "ocupados" : ocupados
+    }
+    filmes.append(novo_filme)
+    print("Filme adicionado com sucesso!")
+
 # MENU PRINCIPAL
 while True:    # usado para que o menu apareça de forma contínua
-  print("=====CINERECIFE====")
+  print("===== CINERECIFE =====")
   print("1 - Listar filmes em cartaz")
   print("2 - Cadastrar filmes")
   print("3 - Remover filme")
