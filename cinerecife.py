@@ -1,3 +1,5 @@
+# GISELY ROCHA:
+
 PRECO_INTEIRA = 32.00          # valor da sua variante
 CAPACIDADE = 50                # valor da sua variante
 CLASSIFICACOES_VALIDAS = (0, 10, 12, 14, 16, 18)   # 0 = Livre
@@ -114,3 +116,5 @@ while True:    # usado para que o menu apareça de forma contínua
     break    # como o usuário sairá do sistema, ele precisa ser interrompido na hora
   else:
     print("Escolha inválida! Tente novamente..."    # para caso o usuário escolher qualquer número diferente do que está sendo sugerido
+
+# LETÍCIA ROCHA:
