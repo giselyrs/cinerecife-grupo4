@@ -11,10 +11,10 @@ Projeto final da disciplina Laboratório de Programação 2026.2 — Profª Rafa
 | Juan Felipe | 260260 | juanfelipe4-dev | relatorio_bilheteria, bomboniere |
 
 - Líder: Gisely Rocha
-- Variante (pela matrícula do(a) líder): 2-3 — R$ 32,00, terça-feira, 25%, 50 assentos, Documentário
+- Variante (pela matrícula do(a) líder): 2-3 — R$ 32,00, terça-feira, 25%, 50 assentos, Documentário.
 
 ## Sobre o sistema
-(Explique com suas palavras o que o sistema faz, em 3 a 5 linhas.)
+Nosso código é um sistema de bilheteria de um cinema. Ele possui um menu - para listar e cadastrar filmes, removê-los ou buscá-los por gênero. Ele também realiza a venda de ingressos, levando em conta a idade, meia-entrada e desconto promocional. Também realiza o cancelamento de vendas, estornando o valor e liberando o assento. No relatório, estão disponibilizados o total que foi arrecadado com a venda dos ingressos, a quantidade de ingressos por filme, qual foi o filme mais vendido e a ocupação das sessões, além de oferecer a simulação com o reajuste.
 
 ## Como executar
 1. Tenha o Python 3 instalado (ou use o Codespaces / Colab).
