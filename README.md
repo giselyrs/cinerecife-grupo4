@@ -44,7 +44,78 @@ Julia Beatriz - funções: vender_ingressos(), cancelar_venda()
 Juan Felipe - funções: relatorio_bilheteria(), bomboniere()
 
 ## Exemplo de uso
-(Cole aqui um trecho da saída do terminal de uma venda completa.)
+========== CINERECIFE ==========
+1 - Listar filmes em cartaz
+2 - Cadastrar filmes
+3 - Remover filme
+4 - Buscar filme por gênero
+5 - Comprar ingresso
+6 - Cancelar ingresso
+7 - Bomboniere
+8 - Relatório do cinema
+0 - Sair
+Escolha uma opção: ------------------------------
+Código: 104
+Título Frevo no Pé
+Gênero Comédia
+Classificação 0
+Duração 1h28min
+Sessão 13:00
+Assentos disponíveis 50
+Sessão 16:00
+Assentos disponíveis 50
+------------------------------
+Código: 101
+Título Maré Alta no Capibaribe
+Gênero Drama
+Classificação 12
+Duração 1h50min
+Sessão 14:00
+Assentos disponíveis 50
+Sessão 19:00
+Assentos disponíveis 50
+------------------------------
+Código: 103
+Título O Segredo do Casarão
+Gênero Terror
+Classificação 16
+Duração 1h42min
+Sessão 21:00
+Assentos disponíveis 50
+------------------------------
+Código: 102
+Título Robôs do Sertão
+Gênero Ficção científica
+Classificação 10
+Duração 1h35min
+Sessão 15:30
+Assentos disponíveis 50
+Sessão 18:00
+Assentos disponíveis 50
+Sessão 20:30
+Assentos disponíveis 50
+------------------------------
+Código: 105
+Título Stray Kids: The DominATE Experience
+Gênero Documentario
+Classificação 12
+Duração 2h24min
+Sessão 16:00
+Assentos disponíveis 50
+Sessão 19:00
+Assentos disponíveis 50
+
+========== CINERECIFE ==========
+1 - Listar filmes em cartaz
+2 - Cadastrar filmes
+3 - Remover filme
+4 - Buscar filme por gênero
+5 - Comprar ingresso
+6 - Cancelar ingresso
+7 - Bomboniere
+8 - Relatório do cinema
+0 - Sair
+Escolha uma opção: 
 
 ## Maior dificuldade e como resolvi
 (Escreva um parágrafo.)
