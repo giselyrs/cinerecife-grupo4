@@ -1,5 +1,5 @@
-PRECO_INTEIRA = 32.00         # valor da sua variante
-CAPACIDADE = 50               # valor da sua variante
+PRECO_INTEIRA = 26.00         # valor da sua variante
+CAPACIDADE = 36               # valor da sua variante
 CLASSIFICACOES_VALIDAS = (0, 10, 12, 14, 16, 18)   # 0 = Livre
 
 filmes = [
@@ -15,7 +15,7 @@ filmes = [
     {"codigo": 104, "titulo": "Frevo no Pé", "genero": "Comédia",
      "classificacao": 0, "duracao": 88, "sessoes": ("13:00", "16:00"),
      "ocupados": {"13:00": set(), "16:00": set()}},
-  {"codigo": 105, "titulo": "Stray Kids: The DominATE Experience", "genero": "Documentario","classificacao": 12, "duracao": 144, "sessoes": ("16:00", "19:00"),"ocupados": {"16:00": set(), "19:00": set()}}
+  {"codigo": 105, "titulo": "Perdidos em Marte", "genero": "Ficção Científica","classificacao": 12, "duracao": 144, "sessoes": ("16:00", "19:00"),"ocupados": {"16:00": set(), "19:00": set()}}
 ]
 
 vendas = []   # cada venda será um dictionary
