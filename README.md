@@ -34,9 +34,12 @@ Nosso código é um sistema de bilheteria de um cinema. Ele possui um menu - par
 
 ## Estruturas de dados utilizadas
 - Gisely e Letícia: Utilizamos as listas para armazenar os filmes cadastrados. Nessa variável filmes da lista, adicionamos novos registros com append() ou remover com remove(). Utilizamos as tuplas para armazenar os horários das sessões dos filmes, justamente para não permitir uma alteração direta nos horários. Usamos dictionary para armazenar as informações de cada filme, como código, filme, gênero, classificação indicativa; escolhemos essa estrutura porque cada informação possui uma chave que facilita a identificação e o acesso, além de que ela relaciona os horários aos assentos ocupados.
+- Julia Beatriz: Lista (list): Utilizei listas para armazenar os filmes e as vendas realizadas, facilitando a inclusão, remoção e consulta das informações. Tupla (tuple): Utilizei tuplas para guardar os horários das sessões dos filmes, deixando essas informações organizadas para a escolha durante a compra. Set (conjunto): Utilizei o set para controlar os assentos ocupados em cada sessão, evitando que o mesmo lugar fosse vendido mais de uma vez. Dicionário (dictionary): Utilizei dicionários para organizar as informações dos filmes e das vendas. Cada dado fica identificado por uma chave, como código, título, sessão, assento e valor.
 
 ## Como funciona cada parte
 - Gisely e Letícia: A função listar filmes é responsável por apresentar todas as opções em cartaz no cinema, por isso usamos a função sorted com a expressão lambda, para organizar os filmes em ordem alfabética de acordo com os títulos. Em cadastrar filmes, a função permite que o usuário adicione novos filmes no nosso sistema, informando dados necessários, também fizemos uma validação para conferir se há códigos repetidos, classificação inválida, títulos vazios e duração de filme fora do limite. Interessante destacar que os horários de início seção armazenados numa lista, e depois modificado para uma tupla. Em remover filmes, ela permite a remoção dos filmes cadastrados no cinema pelo código de identificação do filme, fizemos uma verificação para caso o código apontado pelo usuário não seja encontrado, haja uma mensagem informando que o registro não existe. Também fizemos uma função para percorrer a lista de vendas para identificar se existe ingressos vendidos para o filme, pois caso existam ingressos vendidos, o filme não pode ser removido. Caso o código rode normalmente, ele remove utilizando o método remove(). Em buscar filmes por gênero, é possível encontrar o cadastro do filme de acordo com o gênero, para isso usamos a função filter() com a expressão lambda. Nosso sistema percorre os resultados e apresenta o código, título e gênero dos filmes, caso nenhum filme corresponda a pesquisa, o sistema informa que não existe um filme cadastrado naquele gênero. Usamos a buscar_filme(filmes, codigo), que é uma função que recebe como parâmetro a lista de filmes e o código que será pesquisado. Utilizamos o laço de repetição for para percorrer a lista e comparar esse código ao código dos filmes cadastrados, caso haja correspondência, ele retorna o título do filme, se não ele vai retornar None, que indica que o filme não foi localizado.
+- Julia Beatriz: A função vender_ingressos() realiza todo o processo de compra. Nela, solicito o código do filme, permito a escolha da sessão e do assento, verifico a idade do cliente conforme a classificação indicativa e calculo o valor do ingresso. Depois, registro a venda e apresento um comprovante com os dados da compra.
+A função cancelar_venda() permite cancelar uma compra por meio do ID da venda. Nela, localizo o registro, removo a venda e libero o assento ocupado.
 
 ### Nome do integrante — funções: exemplo_1(), exemplo_2()
 Gisely Rocha - funções: exibir_menu(), listar_filme(filmes), cadastrar_filme(filmes)
@@ -45,7 +48,6 @@ Julia Beatriz - funções: vender_ingressos(), cancelar_venda()
 Juan Felipe - funções: relatorio_bilheteria(), bomboniere()
 
 ## Exemplo de uso
-
 ========== CINERECIFE ==========
 1 - Listar filmes em cartaz
 2 - Cadastrar filmes
@@ -122,6 +124,8 @@ Escolha uma opção:
 
 ## Maior dificuldade e como resolvi
 - Gisely e Letícia: A nossa maior dificuldade foi na função de .lower(), que serve para converter todas as letras maiúsculas de um string em um letras minuúsculas e retorna uma nova string sem alterar a string original. Além disso, uma outra dificuldade foi a indentação adequada na hora da montagem do código, mas quando revisamos nossa parte, conseguimos corrigir os erros. Assim como na função .lower(), precisamos consultar anotações para poder adicioná-la corretamente.
+- Julia Beatriz: No começo, tive dificuldade principalmente em utilizar o set para controlar os assentos ocupados, evitando que um mesmo lugar fosse vendido duas vezes. Também precisei garantir que, ao cancelar um ingresso, o assento voltasse a ficar disponível.
+Consegui resolver essa dificuldade utilizando o set para controlar os assentos, a lista para registrar as vendas e o dicionário para organizar as informações de cada compra. Também utilizei o ID para localizar a venda que seria cancelada e liberar o assento correspondente.
 
 ## Declaração de uso de Inteligência Artificial
 Marque UMA opção:
