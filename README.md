@@ -2,7 +2,7 @@
 
 Projeto final da disciplina Laboratório de Programação 2026.2 — Profª Rafaella Matos
 
-## Grupo 4
+## Grupo 7
 
 | Integrante | Matrícula | Usuário GitHub | Funções sob sua responsabilidade |
 | Gisely Rocha Souto | 71773867423 | giselysouto-dev | exibir_menu, listar_filmes, cadastrar_filme |
