@@ -22,13 +22,13 @@ Projeto final da disciplina Laboratório de Programação 2026.2 — Profª Rafa
 3. No terminal, rode: `python cinerecife.py`
 
 ## Funcionalidades
-- [ ] Listar filmes
-- [ ] Cadastrar filme
-- [ ] Remover filme
-- [ ] Buscar por gênero
-- [ ] Vender ingresso
-- [ ] Cancelar venda
-- [ ] Relatório
+- [X] Listar filmes
+- [X] Cadastrar filme
+- [X] Remover filme
+- [X] Buscar por gênero
+- [X] Vender ingresso
+- [X] Cancelar venda
+- [X] Relatório
 (Marque com [x] o que funciona. Se algo ficou incompleto, explique aqui.)
 
 ## Estruturas de dados utilizadas
@@ -52,7 +52,7 @@ Juan Felipe - funções: relatorio_bilheteria(), bomboniere()
 ## Declaração de uso de Inteligência Artificial
 Marque UMA opção:
 
-- [ ] Declaro que NÃO utilizei nenhuma ferramenta de IA neste projeto.
+- [X] Declaro que NÃO utilizei nenhuma ferramenta de IA neste projeto.
 - [ ] Declaro que utilizei IA apenas para os fins permitidos, conforme abaixo:
 
 | Integrante | Ferramenta | Data | Pergunta feita (copie exatamente) | O que fez com a resposta |
