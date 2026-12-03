@@ -26,8 +26,8 @@ Nosso código é um sistema de bilheteria de um cinema. Ele possui um menu - par
 - [X] Cadastrar filme
 - [X] Remover filme
 - [X] Buscar por gênero
-- [ ] Vender ingresso
-- [ ] Cancelar venda
+- [X] Vender ingresso
+- [X] Cancelar venda
 - [X] Relatório
 - [X] Bomboniere
 (Marque com [x] o que funciona. Se algo ficou incompleto, explique aqui.)
