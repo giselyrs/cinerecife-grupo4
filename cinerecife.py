@@ -19,8 +19,7 @@ filmes = [
 ]
 
 vendas = []   # cada venda será um dictionary
-
-# GISELY ROCHA
+#Gisely Rocha:
 #Função para listar filmes
 def listar_filmes(): # Esse seria para organizar em ordem álfabética, os títulos
   filmes_ord = sorted(filmes,key = lambda filme: filme["titulo"])
@@ -79,7 +78,7 @@ def cadastrar_filme():
     for i in range(qtd_sessoes):
       horario= input(f"Digite o horário da sessão {i + 1} (HH:MM): ")
       sessoes_lista.append(horario) #adicionar o horário na nossa lista
-
+#Letícia Rocha:
     sessoes = tuple(sessoes_lista) #tranformar a lista em tupla, para não alterar mais os elementos
     ocupados = {} #dicionário vazio?
     for sessao in sessoes:
@@ -96,4 +95,77 @@ def cadastrar_filme():
       }
     filmes.append(novo_filme)
     print("Filme aicionado com sucesso!")
+#Letícia Rocha:
+
+#Remover filme
+def remover_filme():
+    print("======REMOVER FILME======")
+
+    codigo = int(input("Digite o código do filme que deseja remover: "))
+    nome_filme = buscar_filme(filmes, codigo)
+
+    if nome_filme is None:
+        print("Filme não encontrado!")
+        return
+    print("Filme encontrado!", nome_filme)
+#para ver se exite vendas 
+    for venda in vendas:
+        if venda["codigo_filme"] == codigo:
+            print("Remoção indisponível, o filme já possui vendas!")
+            return
+#para remover o filme da lista
+    for filme in filmes:
+        if filme["codigo"] == codigo:
+            filmes.remove(filme)
+            print("Filme removido!")
+            return
+        
+#para buscar filme pelo código
+def buscar_filme(filmes, codigo):
+  for filme in filmes:
+    if filme["codigo"] == codigo:
+      return filme["titulo"] #retornar o titulo do filme
+  return None #para quando não encontrar o filme 
+
+#para bucar filme por gênero
+def buscar_genero():
+  print("======BUSCAR POR GÊNERO======")
+  genero_busca = input("Digite o gênero do filme: ")
+#lambda pequena função para comparar os gêneros
+  resultado = filter(lambda filme:filme["genero"].lower() == genero_busca.lower(),filmes)
+  encontrou = False #caso não enconte
+
+  for filme in resultado:
+    encontrou = True #caso encontre
+    print("Código:", filme["codigo"])
+    print("Título:", filme["titulo"])
+    print("Gênero:", filme["genero"])
+  if not encontrou:
+    print("Filme não encontrado!")
+    
+# MENU PRINCIPAL
+while True:   # usei para que o menu aparecer de forma contínua
+  print("=====CINERECIFE=====")
+  print("1 - Listar filmes em cartaz ")
+  print("2 - Cadastrar filmes")
+  print("3 - Remover filme")
+  print("4 - Buscar filme por gênero")
+  print("0 -  Sair")
+#Estrutura:
+  escolha = input("Escolha uma opção: ")
+
+  if escolha == "1":
+      listar_filmes()
+  elif escolha == "2":
+    cadastrar_filme()
+  elif escolha == "3":
+    remover_filme()
+  elif escolha == "4":
+    buscar_genero()
+  elif escolha == "0":
+    print("Sair do Cinerecife ")
+    break #como o usuário sairá do sistema, ele precisa ser interrompido na hora
+    
+  else:
+    print("Escolha inválida!! Tente novamente...") #para caso o usuário escolher qualquer número diferente do que está sendo sugerido
 
