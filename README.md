@@ -26,16 +26,17 @@ Nosso código é um sistema de bilheteria de um cinema. Ele possui um menu - par
 - [X] Cadastrar filme
 - [X] Remover filme
 - [X] Buscar por gênero
-- [X] Vender ingresso
-- [X] Cancelar venda
+- [ ] Vender ingresso
+- [ ] Cancelar venda
 - [X] Relatório
+- [X] Bomboniere
 (Marque com [x] o que funciona. Se algo ficou incompleto, explique aqui.)
 
 ## Estruturas de dados utilizadas
-(Explique por que usou lista, tupla, set e dictionary em cada parte do sistema.)
+- Gisely e Letícia: Utilizamos as listas para armazenar os filmes cadastrados. Nessa variável filmes da lista, adicionamos novos registros com append() ou remover com remove(). Utilizamos as tuplas para armazenar os horários das sessões dos filmes, justamente para não permitir uma alteração direta nos horários. Usamos dictionary para armazenar as informações de cada filme, como código, filme, gênero, classificação indicativa; escolhemos essa estrutura porque cada informação possui uma chave que facilita a identificação e o acesso, além de que ela relaciona os horários aos assentos ocupados.
 
 ## Como funciona cada parte
-Cada integrante escreve, com as próprias palavras, como funcionam as funções pelas quais foi responsável e uma decisão que tomou (por exemplo, por que usou um set ali). Mínimo de 1 parágrafo por integrante.
+- Gisely e Letícia: A função listar filmes é responsável por apresentar todas as opções em cartaz no cinema, por isso usamos a função sorted com a expressão lambda, para organizar os filmes em ordem alfabética de acordo com os títulos. Em cadastrar filmes, a função permite que o usuário adicione novos filmes no nosso sistema, informando dados necessários, também fizemos uma validação para conferir se há códigos repetidos, classificação inválida, títulos vazios e duração de filme fora do limite. Interessante destacar que os horários de início seção armazenados numa lista, e depois modificado para uma tupla. Em remover filmes, ela permite a remoção dos filmes cadastrados no cinema pelo código de identificação do filme, fizemos uma verificação para caso o código apontado pelo usuário não seja encontrado, haja uma mensagem informando que o registro não existe. Também fizemos uma função para percorrer a lista de vendas para identificar se existe ingressos vendidos para o filme, pois caso existam ingressos vendidos, o filme não pode ser removido. Caso o código rode normalmente, ele remove utilizando o método remove(). Em buscar filmes por gênero, é possível encontrar o cadastro do filme de acordo com o gênero, para isso usamos a função filter() com a expressão lambda. Nosso sistema percorre os resultados e apresenta o código, título e gênero dos filmes, caso nenhum filme corresponda a pesquisa, o sistema informa que não existe um filme cadastrado naquele gênero. Usamos a buscar_filme(filmes, codigo), que é uma função que recebe como parâmetro a lista de filmes e o código que será pesquisado. Utilizamos o laço de repetição for para percorrer a lista e comparar esse código ao código dos filmes cadastrados, caso haja correspondência, ele retorna o título do filme, se não ele vai retornar None, que indica que o filme não foi localizado.
 
 ### Nome do integrante — funções: exemplo_1(), exemplo_2()
 Gisely Rocha - funções: exibir_menu(), listar_filme(filmes), cadastrar_filme(filmes)
