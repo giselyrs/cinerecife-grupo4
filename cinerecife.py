@@ -142,32 +142,9 @@ def buscar_genero():
     print("Gênero:", filme["genero"])
   if not encontrou:
     print("Filme não encontrado!")
-    
-# MENU PRINCIPAL
-while True:   # usei para que o menu aparecer de forma contínua
-  print("=====CINERECIFE=====")
-  print("1 - Listar filmes em cartaz ")
-  print("2 - Cadastrar filmes")
-  print("3 - Remover filme")
-  print("4 - Buscar filme por gênero")
-  print("0 -  Sair")
-#Estrutura:
-  escolha = input("Escolha uma opção: ")
-
-  if escolha == "1":
-      listar_filmes()
-  elif escolha == "2":
-    cadastrar_filme()
-  elif escolha == "3":
-    remover_filme()
-  elif escolha == "4":
-    buscar_genero()
-  elif escolha == "0":
-    print("Sair do Cinerecife ")
-    break #como o usuário sairá do sistema, ele precisa ser interrompido na hora
-
-    #Julia Beatriz
-    # ========== VENDAS ==========
+      
+ #Julia Beatriz
+# ========== VENDAS ==========
 def vender_ingressos():
     print("====== VENDER INGRESSOS ======")
     # Solicita o código do filme e procura na lista de filmes
@@ -288,6 +265,28 @@ def cancelar_venda():
     print("Filme:", venda_encontrada["titulo"])
     print("Assento liberado:", venda_encontrada["assento"])
     print(f"Valor cancelado: R$ {venda_encontrada['valor']:.2f}")
-  else:
-    print("Escolha inválida!! Tente novamente...") #para caso o usuário escolher qualquer número diferente do que está sendo sugerido
+    
+# MENU PRINCIPAL
+while True:   # usei para que o menu aparecer de forma contínua
+  print("=====CINERECIFE=====")
+  print("1 - Listar filmes em cartaz ")
+  print("2 - Cadastrar filmes")
+  print("3 - Remover filme")
+  print("4 - Buscar filme por gênero")
+  print("0 -  Sair")
+#Estrutura:
+  escolha = input("Escolha uma opção: ")
 
+  if escolha == "1":
+      listar_filmes()
+  elif escolha == "2":
+    cadastrar_filme()
+  elif escolha == "3":
+    remover_filme()
+  elif escolha == "4":
+    buscar_genero()
+  elif escolha == "0":
+    print("Sair do Cinerecife ")
+    break #como o usuário sairá do sistema, ele precisa ser interrompido na hora
+
+    
