@@ -144,79 +144,237 @@ def buscar_genero():
     print("Filme não encontrado!")
       
  #Julia Beatriz
+
+PRECO_INTEIRA = 32.00
+CAPACIDADE = 50
+CLASSIFICACOES_VALIDAS = (0, 10, 12, 14, 16, 18)
+filmes = [
+    {"codigo": 101, "titulo": "Maré Alta no Capibaribe", "genero": "Drama",
+     "classificacao": 12, "duracao": 110, "sessoes": ("14:00", "19:00"),
+     "ocupados": {"14:00": set(), "19:00": set()}},
+    {"codigo": 102, "titulo": "Robôs do Sertão", "genero": "Ficção científica",
+     "classificacao": 10, "duracao": 95, "sessoes": ("15:30", "18:00", "20:30"),
+     "ocupados": {"15:30": set(), "18:00": set(), "20:30": set()}},
+    {"codigo": 103, "titulo": "O Segredo do Casarão", "genero": "Terror",
+     "classificacao": 16, "duracao": 102, "sessoes": ("21:00",),
+     "ocupados": {"21:00": set()}},
+    {"codigo": 104, "titulo": "Frevo no Pé", "genero": "Comédia",
+     "classificacao": 0, "duracao": 88, "sessoes": ("13:00", "16:00"),
+     "ocupados": {"13:00": set(), "16:00": set()}},
+    {"codigo": 105, "titulo": "Stray Kids: The DominATE Experience",
+     "genero": "Documentário", "classificacao": 12, "duracao": 144,
+     "sessoes": ("16:00", "19:00"),
+     "ocupados": {"16:00": set(), "19:00": set()}}
+]
+vendas = []
+# ========== FUNÇÕES AUXILIARES ==========
+def ler_inteiro(mensagem, minimo=None, maximo=None):
+    while True:
+        try:
+            numero = int(input(mensagem))
+            if minimo is not None and numero < minimo:
+                print("Valor abaixo do permitido!")
+                continue
+            if maximo is not None and numero > maximo:
+                print("Valor acima do permitido!")
+                continue
+            return numero
+        except ValueError:
+            print("Digite um número inteiro válido!")
+def ler_opcao(mensagem, opcoes):
+    while True:
+        opcao = input(mensagem).upper()
+        if opcao in opcoes:
+            return opcao
+        print("Opção inválida!")
+def buscar_filme(codigo):
+    for filme in filmes:
+        if filme["codigo"] == codigo:
+            return filme
+    return None
+def mostrar_mapa_assentos(ocupados):
+    print("\n====== MAPA DE ASSENTOS ======")
+    for numero in range(1, CAPACIDADE + 1):
+        if numero in ocupados:
+            print("[XX]", end=" ")
+        else:
+            print(f"[{numero:02d}]", end=" ")
+        if numero % 10 == 0:
+            print()
+    print("XX = Assento ocupado")
+def calcular_preco(tipo, dia_promocional):
+    if tipo == "M":
+        valor = PRECO_INTEIRA / 2
+    else:
+        valor = PRECO_INTEIRA
+    if dia_promocional:
+        valor = valor * 0.5
+    return valor
+# ========== LISTAR FILMES ==========
+def listar_filmes():
+    print("\n====== FILMES EM CARTAZ ======")
+    filmes_ord = sorted(filmes, key=lambda filme: filme["titulo"])
+    for filme in filmes_ord:
+        print("------------------------------")
+        print("Código:", filme["codigo"])
+        print("Título:", filme["titulo"])
+        print("Gênero:", filme["genero"])
+        print("Classificação:", filme["classificacao"])
+        horas = filme["duracao"] // 60
+        minutos = filme["duracao"] % 60
+        print("Duração:", f"{horas}h{minutos:02d}min")
+        for sessao in filme["sessoes"]:
+            ocupados = len(filme["ocupados"][sessao])
+            livres = CAPACIDADE - ocupados
+            print("Sessão:", sessao)
+            print("Assentos disponíveis:", livres)
+# ========== CADASTRAR FILME ==========
+def cadastrar_filme():
+    print("\n====== CADASTRAR FILME ======")
+    codigo = ler_inteiro("Digite o código do filme: ")
+    if buscar_filme(codigo) is not None:
+        print("Esse código já está registrado!")
+        return
+    titulo = input("Digite o título do filme: ").strip()
+    if titulo == "":
+        print("O título não pode ficar vazio!")
+        return
+    genero = input("Digite o gênero do filme: ").strip()
+    if genero == "":
+        print("O gênero não pode ficar vazio!")
+        return
+    classificacao = ler_inteiro("Digite a classificação do filme: ")
+    if classificacao not in CLASSIFICACOES_VALIDAS:
+        print("Classificação inválida!")
+        return
+    duracao = ler_inteiro("Digite a duração em minutos: ", 60, 240)
+    qtd_sessoes = ler_inteiro(
+        "Quantas sessões o filme terá? ", 1, 4
+    )
+    sessoes_lista = []
+    for i in range(qtd_sessoes):
+        horario = input(
+            f"Digite o horário da sessão {i + 1} (HH:MM): "
+        )
+        if len(horario) != 5 or horario[2] != ":":
+            print("Horário inválido!")
+            return
+        try:
+            hora, minuto = map(int, horario.split(":"))
+            if hora < 0 or hora > 23 or minuto < 0 or minuto > 59:
+                print("Horário inválido!")
+                return
+        except ValueError:
+            print("Horário inválido!")
+            return
+        if horario in sessoes_lista:
+            print("Essa sessão já foi cadastrada!")
+            return
+        sessoes_lista.append(horario)
+    sessoes = tuple(sessoes_lista)
+    ocupados = {}
+    for sessao in sessoes:
+        ocupados[sessao] = set()
+    novo_filme = {
+        "codigo": codigo,
+        "titulo": titulo,
+        "genero": genero,
+        "classificacao": classificacao,
+        "duracao": duracao,
+        "sessoes": sessoes,
+        "ocupados": ocupados
+    }
+    filmes.append(novo_filme)
+    print("Filme adicionado com sucesso!")
+# ========== REMOVER FILME ==========
+def remover_filme():
+    print("\n====== REMOVER FILME ======")
+    codigo = ler_inteiro("Digite o código do filme: ")
+    filme = buscar_filme(codigo)
+    if filme is None:
+        print("Filme não encontrado!")
+        return
+    print("Filme encontrado:", filme["titulo"])
+    for venda in vendas:
+        if venda["codigo_filme"] == codigo:
+            print("Remoção indisponível, o filme já possui vendas!")
+            return
+    filmes.remove(filme)
+    print("Filme removido com sucesso!")
+# ========== BUSCAR FILME POR GÊNERO ==========
+def buscar_genero():
+    print("\n====== BUSCAR POR GÊNERO ======")
+    genero_busca = input("Digite o gênero do filme: ")
+    resultado = filter(
+        lambda filme: filme["genero"].lower() == genero_busca.lower(),
+        filmes
+    )
+    encontrou = False
+    for filme in resultado:
+        encontrou = True
+        print("------------------------------")
+        print("Código:", filme["codigo"])
+        print("Título:", filme["titulo"])
+        print("Gênero:", filme["genero"])
+    if not encontrou:
+        print("Filme não encontrado!")
 # ========== VENDAS ==========
 def vender_ingressos():
-    print("====== VENDER INGRESSOS ======")
-    # Solicita o código do filme e procura na lista de filmes
+    print("\n====== VENDER INGRESSOS ======")
     codigo = ler_inteiro("Código do filme: ")
     filme = buscar_filme(codigo)
-    # Verifica se o filme foi encontrado
     if filme is None:
         print("Filme não encontrado!")
         return
     print("Filme:", filme["titulo"])
-    # Percorre as sessões e mostra os assentos disponíveis
     i = 1
     for sessao in filme["sessoes"]:
         livres = CAPACIDADE - len(filme["ocupados"][sessao])
         print(i, "-", sessao, "| Assentos disponíveis:", livres)
         i += 1
-    # Solicita a sessão escolhida pelo cliente
-    escolha = ler_inteiro("Escolha a sessão: ", 1, len(filme["sessoes"]))
+    escolha = ler_inteiro(
+        "Escolha a sessão: ", 1, len(filme["sessoes"])
+    )
     sessao = filme["sessoes"][escolha - 1]
     ocupados = filme["ocupados"][sessao]
-    # Verifica se todos os assentos estão ocupados
     if len(ocupados) >= CAPACIDADE:
         print("Sessão lotada!")
         return
-    # Solicita a idade do cliente
-    idade = ler_inteiro("Idade do cliente: ")
-    # Verifica se o cliente atende à classificação indicativa
+    idade = ler_inteiro("Idade do cliente: ", 0)
     if idade < filme["classificacao"]:
-        print("Venda bloqueada: filme para maiores de",
-              filme["classificacao"], "anos.")
+        print(
+            "Venda bloqueada: filme para maiores de",
+            filme["classificacao"], "anos."
+        )
         return
-    # Exibe o mapa de assentos para o cliente
     mostrar_mapa_assentos(ocupados)
-    # Solicita um assento até que seja escolhido um disponível
     while True:
         assento = ler_inteiro("Escolha o assento: ")
-        # Verifica se o número do assento é válido
         if assento < 1 or assento > CAPACIDADE:
             print("Assento inválido!")
             continue
-        # Verifica se o assento já está ocupado
         elif assento in ocupados:
             print("Assento já ocupado!")
             continue
         else:
             break
-    # Solicita o tipo de ingresso: inteira ou meia
-    tipo = ler_opcao("Ingresso inteira ou meia? (I/M): ", ("I", "M"))
-    # Pergunta se o dia da compra é promocional
-    dia_promocional = input("Hoje é terça-feira? (S/N): ")
-    # Transforma a resposta em um valor verdadeiro ou falso
-    if dia_promocional == "S":
-        dia_promocional = True
-    else:
-        dia_promocional = False
-    # Calcula o preço do ingresso conforme o tipo e a promoção
-    valor = calcular_preco(tipo=tipo, dia_promocional=dia_promocional)
-    # Adiciona o assento ao conjunto de assentos ocupados
+    tipo = ler_opcao(
+        "Ingresso inteira ou meia? (I/M): ", ("I", "M")
+    )
+    dia_promocional = ler_opcao(
+        "Hoje é terça-feira? (S/N): ", ("S", "N")
+    )
+    dia_promocional = dia_promocional == "S"
+    valor = calcular_preco(tipo, dia_promocional)
     ocupados.add(assento)
-    # Define o ID da nova venda
     if len(vendas) == 0:
         id_venda = 1
     else:
-        # Obtém o primeiro ID como referência
         maior_id = vendas[0]["id"]
-        # Percorre as vendas para encontrar o maior ID registrado
         for venda in vendas:
             if venda["id"] > maior_id:
                 maior_id = venda["id"]
-        # Gera o próximo ID disponível
         id_venda = maior_id + 1
-    # Cria um dicionário com os dados da nova venda
     nova_venda = {
         "id": id_venda,
         "codigo_filme": codigo,
@@ -226,10 +384,8 @@ def vender_ingressos():
         "tipo": tipo,
         "valor": valor
     }
-    # Adiciona a nova venda à lista de vendas
     vendas.append(nova_venda)
-    # Exibe o comprovante da compra
-    print("====== COMPROVANTE ======")
+    print("\n====== COMPROVANTE ======")
     print("ID da venda:", id_venda)
     print("Filme:", filme["titulo"])
     print("Sessão:", sessao)
@@ -238,34 +394,60 @@ def vender_ingressos():
     print(f"Valor: R$ {valor:.2f}")
 # ========== CANCELAMENTO ==========
 def cancelar_venda():
-    print("====== CANCELAR INGRESSO ======")
-    # Solicita o ID da venda que será cancelada
+    print("\n====== CANCELAR INGRESSO ======")
     id_venda = ler_inteiro("ID da venda: ")
     venda_encontrada = None
-    # Percorre a lista para localizar a venda pelo ID
     for venda in vendas:
         if venda["id"] == id_venda:
             venda_encontrada = venda
             break
-    # Verifica se a venda foi encontrada
     if venda_encontrada is None:
         print("Venda não encontrada!")
         return
-    # Localiza o filme relacionado à venda
     filme = buscar_filme(venda_encontrada["codigo_filme"])
-    # Libera o assento que estava ocupado
     if filme is not None:
         filme["ocupados"][venda_encontrada["sessao"]].discard(
             venda_encontrada["assento"]
         )
-    # Remove o registro da venda da lista
     vendas.remove(venda_encontrada)
-    # Exibe a confirmação e os dados do cancelamento
     print("Venda cancelada com sucesso!")
     print("Filme:", venda_encontrada["titulo"])
     print("Assento liberado:", venda_encontrada["assento"])
-    print(f"Valor cancelado: R$ {venda_encontrada['valor']:.2f}")
-    
+    print(
+        f"Valor cancelado: R$ {venda_encontrada['valor']:.2f}"
+    )
+# ========== MENU PRINCIPAL ==========
+def menu():
+    while True:
+        print("\n========== CINERECIFE ==========")
+        print("1 - Listar filmes em cartaz")
+        print("2 - Cadastrar filmes")
+        print("3 - Remover filme")
+        print("4 - Buscar filme por gênero")
+        print("5 - Comprar ingresso")
+        print("6 - Cancelar ingresso")
+        print("0 - Sair")
+        escolha = input("Escolha uma opção: ")
+        if escolha == "1":
+            listar_filmes()
+        elif escolha == "2":
+            cadastrar_filme()
+        elif escolha == "3":
+            remover_filme()
+        elif escolha == "4":
+            buscar_genero()
+        elif escolha == "5":
+            vender_ingressos()
+        elif escolha == "6":
+            cancelar_venda()
+        elif escolha == "0":
+            print("Saindo do CINERECIFE!")
+            break
+        else:
+            print("Opção inválida! Tente novamente.")
+# ========== INICIAR PROGRAMA ==========
+menu()
+
 # MENU PRINCIPAL
 while True:   # usei para que o menu aparecer de forma contínua
   print("=====CINERECIFE=====")
