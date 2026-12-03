@@ -12,9 +12,12 @@
 - Como resolvi: Revisei as instruções do projeto e procurei compreender melhor como organizar as informações necessárias.
 - Próximo passo: Desenvolver e testar as funções de venda e cancelamento de ingressos.
 
-## 02/12 - - Gisely Rocha e Letícia Rocha
-
 ## 02/12 - 16h05 - Julia Beatriz
 - O que fiz: Dei continuidade ao desenvolvimento das funções de venda e cancelamento de ingressos. Também organizei o código de acordo com a estrutura exigida pelo projeto, revisando as etapas e os conteúdos de programação necessários.
 - Erro ou dificuldade: Tive algumas dúvidas para organizar as funções e garantir que a venda e o cancelamento funcionassem corretamente dentro da estrutura do código.
 - Como resolvi: Atentei aos pdfs das aulas anteriores, observei a estrutura e desenvolvi.
+
+## 02/12 - 16h34 - Gisely Rocha e Letícia Rocha
+- O que fizemos: Adicionamos a parte de remover e pesquisar filmes por gênero.
+- Erro ou dificuldade:
+- Como resolvemos:
