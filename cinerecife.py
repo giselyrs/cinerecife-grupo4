@@ -145,62 +145,92 @@ def buscar_genero():
       
  #Julia Beatriz
 # ========== VENDAS ==========
+
 def vender_ingressos():
     print("\n====== VENDER INGRESSOS ======")
+
     codigo = ler_inteiro("Código do filme: ")
+
     filme = buscar_filme(codigo)
+
     if filme is None:
         print("Filme não encontrado!")
         return
+
     print("Filme:", filme["titulo"])
+
     i = 1
+
     for sessao in filme["sessoes"]:
         livres = CAPACIDADE - len(filme["ocupados"][sessao])
+
         print(i, "-", sessao, "| Assentos disponíveis:", livres)
+
         i += 1
+
     escolha = ler_inteiro(
         "Escolha a sessão: ", 1, len(filme["sessoes"])
     )
+
     sessao = filme["sessoes"][escolha - 1]
+
     ocupados = filme["ocupados"][sessao]
+
     if len(ocupados) >= CAPACIDADE:
         print("Sessão lotada!")
         return
+
     idade = ler_inteiro("Idade do cliente: ", 0)
+
     if idade < filme["classificacao"]:
         print(
             "Venda bloqueada: filme para maiores de",
             filme["classificacao"], "anos."
         )
         return
+
     mostrar_mapa_assentos(ocupados)
+
     while True:
         assento = ler_inteiro("Escolha o assento: ")
+
         if assento < 1 or assento > CAPACIDADE:
             print("Assento inválido!")
             continue
+
         elif assento in ocupados:
             print("Assento já ocupado!")
             continue
+
         else:
             break
+
     tipo = ler_opcao(
         "Ingresso inteira ou meia? (I/M): ", ("I", "M")
     )
+
     dia_promocional = ler_opcao(
         "Hoje é terça-feira? (S/N): ", ("S", "N")
     )
+
     dia_promocional = dia_promocional == "S"
+
     valor = calcular_preco(tipo, dia_promocional)
+
     ocupados.add(assento)
+
     if len(vendas) == 0:
         id_venda = 1
+
     else:
         maior_id = vendas[0]["id"]
+
         for venda in vendas:
             if venda["id"] > maior_id:
                 maior_id = venda["id"]
+
         id_venda = maior_id + 1
+
     nova_venda = {
         "id": id_venda,
         "codigo_filme": codigo,
@@ -210,7 +240,9 @@ def vender_ingressos():
         "tipo": tipo,
         "valor": valor
     }
+
     vendas.append(nova_venda)
+
     print("\n====== COMPROVANTE ======")
     print("ID da venda:", id_venda)
     print("Filme:", filme["titulo"])
@@ -218,30 +250,43 @@ def vender_ingressos():
     print("Assento:", assento)
     print("Tipo:", "Inteira" if tipo == "I" else "Meia")
     print(f"Valor: R$ {valor:.2f}")
+
+
 # ========== CANCELAMENTO ==========
+
 def cancelar_venda():
     print("\n====== CANCELAR INGRESSO ======")
+
     id_venda = ler_inteiro("ID da venda: ")
+
     venda_encontrada = None
+
     for venda in vendas:
         if venda["id"] == id_venda:
             venda_encontrada = venda
             break
+
     if venda_encontrada is None:
         print("Venda não encontrada!")
         return
+
     filme = buscar_filme(venda_encontrada["codigo_filme"])
+
     if filme is not None:
         filme["ocupados"][venda_encontrada["sessao"]].discard(
             venda_encontrada["assento"]
         )
+
     vendas.remove(venda_encontrada)
+
     print("Venda cancelada com sucesso!")
     print("Filme:", venda_encontrada["titulo"])
     print("Assento liberado:", venda_encontrada["assento"])
+
     print(
         f"Valor cancelado: R$ {venda_encontrada['valor']:.2f}"
     )
+
 
   #Juan Felipe
   #desculpa por muita falta de comentarios do codigo, eu estou com minha cabeça a mil e não consegui comentar tudo
