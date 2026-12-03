@@ -11,7 +11,7 @@ Projeto final da disciplina Laboratório de Programação 2026.2 — Profª Rafa
 | Juan Felipe | 260260 | juanfelipe4-dev | relatorio_bilheteria, bomboniere |
 
 - Líder: Gisely Rocha
-- Variante (pela matrícula do(a) líder): 2-3 — R$ 32,00, terça-feira, 25%, 50 assentos, Documentário.
+- Variante (pela matrícula do(a) líder): 8-9 — R$ 26,00, sexta-feira, 35%, 36 assentos, Ficção Científica.
 
 ## Sobre o sistema
 Nosso código é um sistema de bilheteria de um cinema. Ele possui um menu - para listar e cadastrar filmes, removê-los ou buscá-los por gênero. Ele também realiza a venda de ingressos, levando em conta a idade, meia-entrada e desconto promocional. Também realiza o cancelamento de vendas, estornando o valor e liberando o assento. No relatório, estão disponibilizados o total que foi arrecadado com a venda dos ingressos, a quantidade de ingressos por filme, qual foi o filme mais vendido e a ocupação das sessões, além de oferecer a simulação com o reajuste.
