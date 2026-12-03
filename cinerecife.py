@@ -416,6 +416,202 @@ def cancelar_venda():
     print(
         f"Valor cancelado: R$ {venda_encontrada['valor']:.2f}"
     )
+
+  #Juan Felipe
+  #desculpa por muita falta de comentarios do codigo, eu estou com minha cabeça a mil e não consegui comentar tudo
+  #para a bomboniere
+produtos = {
+    "pipoca": {"nome": "Pipoca média", "preco": 18.00, "estoque": 30},
+    "refri": {"nome": "Refrigerante 500 ml", "preco": 9.00, "estoque": 40},
+    "agua": {"nome": "Água 500 ml", "preco": 5.00, "estoque": 25},
+    "chocolate": {"nome": "Chocolate", "preco": 7.50, "estoque": 20},
+}
+
+vendas_bomboniere = []
+
+
+def vender_bomboniere(produtos, vendas_bomboniere):
+  print("\n======BOMBONIERE======")
+  #percorre o dicionario de produtos
+  for codigo, produto in produtos.items(): 
+    print("-----------------------------")
+    print("Item:", codigo)
+    print("Produto:", produto["nome"])
+    print("Preço: R$", produto["preco"])
+    print("Estoque:", produto["estoque"])
+
+  carrinho = [] #armazena os produtos
+  total = 0 #acumula o valor total da compra
+  
+  while True: 
+      escolha = input("\nDigite o item desejado ou N para sair: ").lower()
+
+      if escolha == "n":
+          break 
+
+      if escolha not in produtos:
+          print("Item não encontrado")
+          continue
+
+      quantidade = int(input("Digite a quantidade do item: "))
+      if quantidade <= 0:
+          print("Quantidade inválida")
+          continue
+
+      produto = produtos[escolha]
+      if quantidade > produto["estoque"]:
+          print("Estoque insuficiente")
+          continue
+      subtotal = produto["preco"] * quantidade
+    #aqui adciona um produto ao carrinho e o subtotal
+      carrinho.append({
+          "codigo": escolha,
+          "produto": produto["nome"],
+          "quantidade": quantidade,
+          "subtotal": subtotal
+      })
+      #aqui mostra o total da compra
+      total += subtotal
+    
+      print("Item adcionado ao carrinho")
+    
+    #se a pessoa quiser adicionar mais itens ao carrinho
+      continuar = input("Deseja adicionar mais itens? (s/n): ").lower()
+      if continuar != "s":
+            break
+  #aqui checa se tem algo no carrinho para retornar ao usuario 
+  if len(carrinho) > 0:
+        combo_carrinho = set()
+
+        for item in carrinho:
+            combo_carrinho.add(item["codigo"])
+
+        # verifica se o carrinho tem pipoca e refrigerante
+        desconto = 0
+
+        if "pipoca" in combo_carrinho and "refri" in combo_carrinho:
+            desconto = total * 0.10
+            total -= desconto
+
+            print("\nCombo identificado!")
+            print("Desconto de 10% aplicado!")
+          
+        print("\n====== RESUMO DA COMPRA ======")
+
+        for item in carrinho:
+            print(item["produto"])
+            print("Quantidade:", item["quantidade"])
+            print(f"Subtotal: R$ {item['subtotal']:.2f}")
+
+        print("----------------------")
+        if desconto > 0:
+            print(f"Desconto: R$ {desconto:.2f}")
+        print(f"TOTAL: R$ {total:.2f}")
+    
+        #coloquei essa opção para que a pessoa confirme que quer finalizar a compra
+        finalizar = input("Deseja finalizar compra (s/n)? ").lower()
+
+        if finalizar == "s":
+          for item in carrinho:
+                for produto in produtos.values():
+                    if produto["nome"] == item["produto"]:
+                        produto["estoque"] -= item["quantidade"]
+                      
+          vendas_bomboniere.append({
+            "itens": carrinho,
+            "total": total
+          })
+          print("Compra finalizada")
+        else:
+            print("Compra cancelada")
+
+  else:
+      print("Nenhum produto foi selecionado.")
+
+def gerar_relatorio(filmes, vendas, bomboniere=None):
+  if bomboniere is None:
+    bomboniere = vendas_bomboniere
+  
+  print("\n======RELATORIO DA BILHETERIA======")
+
+  total = 0
+  
+  
+  if len(vendas) == 0:
+    print("Nenhum ingresso vendido")
+  else:
+    total = sum([venda["valor"] for venda in vendas])
+    inteiras = len([venda for venda in vendas if venda["tipo"] == "I"])
+    meias = len([venda for venda in vendas if venda["tipo"] == "M"])
+
+  print(f"Total arrecadado: R$ {total:.2f}")
+  print("Ingressos vendidos:", len(vendas))
+  print("Inteiras:", inteiras)
+  print("Meias:", meias)
+
+  contagem = {}
+  for venda in vendas:
+    titulo = venda["titulo"]
+    contagem[titulo] = contagem.get(titulo, 0) + 1
+
+  print("\nIngressos por filme:")
+  for titulo in sorted(contagem):
+    print(f"{titulo}: {contagem[titulo]}")
+
+    maisingressos = max(contagem.values())
+    filmeMI = [titulo for titulo in contagem if contagem[titulo] == maisingresso]
+    print("\nFilme com mais ingressos vendidos:")
+    for titulo in sorted(filmeMI):
+      print(f" {titulo} ({maisingressos} ingressos)")
+
+    print("\nTaxa de ocupação (%) de cada sessão de cada filme:")
+    for filme in filmes:
+        print(" ", filme["titulo"])
+        for sessao in filme["sessoes"]:
+            ocupados = len(filme["ocupados"][sessao])
+            taxa = ocupados / CAPACIDADE * 100
+            print(f"    {sessao}: {taxa:.1f}% ({ocupados}/{CAPACIDADE})")
+          
+    generos = set()
+    for filme in filmes:
+        generos.add(filme["genero"])
+
+    print("\nGeneros em cartaz:")
+    for genero in sorted(generos):
+        print(" ", genero)
+
+    reajustes = list(map(lambda venda: venda["valor"] * 1.10, vendas))
+
+    print("\nReajuste (Simulação, +10%):")
+    for i in range(len(vendas)):
+        print(f"  Venda {vendas[i]['id']}: R$ {vendas[i]['valor']:.2f} -> R$ {reajustes[i]:.2f}")
+    print(f"  Total com reajuste: R$ {sum(reajustes):.2f}")
+
+    total_da_bomboniere = 0
+
+    print("\nBomboniere: ")
+    if len(bomboniere) == 0:
+      print("Não houve vendas na bomboniere")
+    else:
+      total_da_bomboniere = sum([venda["total"] for venda in bomboniere])
+      print(f"Total da bomboniere: R$ {total_bomboniere:.2f}")
+
+      quantidades = {}
+      for venda in bomboniere:
+        for item in venda["itens"]:
+          nome = item["produto"]
+          quantidades[nome] = quantidades.get(nome, 0) + item["quantidade"]
+
+    maisvendido = max(quantidades.values())
+    produtoMV = [nome for nome in quantidades if quantidades[nome] == maisvendido]
+    print("Produto mais vendido:")
+    for nome in sorted(produtoMV):
+      print(f" {nome} ({maisvendido} un.)")
+  total_geral = total + total_bomboniere
+  print("\n======TOTAL GERAL DO CINEMA======")
+  print(f"Ingressos: R$ {total:.2f}")
+  print(f"Bomboniere: R$ {total_bomboniere:.2f}")
+  print(f"TOTAL GERAL: R$ {total_geral:.2f}")
 # ========== MENU PRINCIPAL ==========
 def menu():
     while True:
@@ -426,6 +622,8 @@ def menu():
         print("4 - Buscar filme por gênero")
         print("5 - Comprar ingresso")
         print("6 - Cancelar ingresso")
+        print("7 - Bomboniere")
+        print("8 - Relatório do cinema")
         print("0 - Sair")
         escolha = input("Escolha uma opção: ")
         if escolha == "1":
@@ -440,6 +638,10 @@ def menu():
             vender_ingressos()
         elif escolha == "6":
             cancelar_venda()
+        elif escolha == "7":
+            vender_bomboniere(produtos, vendas_bomboniere)
+        elif escolha == "8":
+            gerar_relatorio(filmes, vendas)
         elif escolha == "0":
             print("Saindo do CINERECIFE!")
             break
@@ -447,28 +649,3 @@ def menu():
             print("Opção inválida! Tente novamente.")
 # ========== INICIAR PROGRAMA ==========
 menu()
-
-# MENU PRINCIPAL
-while True:   # usei para que o menu aparecer de forma contínua
-  print("=====CINERECIFE=====")
-  print("1 - Listar filmes em cartaz ")
-  print("2 - Cadastrar filmes")
-  print("3 - Remover filme")
-  print("4 - Buscar filme por gênero")
-  print("0 -  Sair")
-#Estrutura:
-  escolha = input("Escolha uma opção: ")
-
-  if escolha == "1":
-      listar_filmes()
-  elif escolha == "2":
-    cadastrar_filme()
-  elif escolha == "3":
-    remover_filme()
-  elif escolha == "4":
-    buscar_genero()
-  elif escolha == "0":
-    print("Sair do Cinerecife ")
-    break #como o usuário sairá do sistema, ele precisa ser interrompido na hora
-
-    
