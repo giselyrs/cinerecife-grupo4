@@ -118,7 +118,7 @@ Assentos disponíveis 50
 Escolha uma opção: 
 
 ## Maior dificuldade e como resolvi
-(Escreva um parágrafo.)
+- Gisely e Letícia: A nossa maior dificuldade foi na função de .lower(), que serve para converter todas as letras maiúsculas de um string em um letras minuúsculas e retorna uma nova string sem alterar a string original. Além disso, uma outra dificuldade foi a indentação adequada na hora da montagem do código, mas quando revisamos nossa parte, conseguimos corrigir os erros. Assim como na função .lower(), precisamos consultar anotações para poder adicioná-la corretamente.
 
 ## Declaração de uso de Inteligência Artificial
 Marque UMA opção:
