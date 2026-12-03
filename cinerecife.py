@@ -165,7 +165,129 @@ while True:   # usei para que o menu aparecer de forma contínua
   elif escolha == "0":
     print("Sair do Cinerecife ")
     break #como o usuário sairá do sistema, ele precisa ser interrompido na hora
-    
+
+    #Julia Beatriz
+    # ========== VENDAS ==========
+def vender_ingressos():
+    print("====== VENDER INGRESSOS ======")
+    # Solicita o código do filme e procura na lista de filmes
+    codigo = ler_inteiro("Código do filme: ")
+    filme = buscar_filme(codigo)
+    # Verifica se o filme foi encontrado
+    if filme is None:
+        print("Filme não encontrado!")
+        return
+    print("Filme:", filme["titulo"])
+    # Percorre as sessões e mostra os assentos disponíveis
+    i = 1
+    for sessao in filme["sessoes"]:
+        livres = CAPACIDADE - len(filme["ocupados"][sessao])
+        print(i, "-", sessao, "| Assentos disponíveis:", livres)
+        i += 1
+    # Solicita a sessão escolhida pelo cliente
+    escolha = ler_inteiro("Escolha a sessão: ", 1, len(filme["sessoes"]))
+    sessao = filme["sessoes"][escolha - 1]
+    ocupados = filme["ocupados"][sessao]
+    # Verifica se todos os assentos estão ocupados
+    if len(ocupados) >= CAPACIDADE:
+        print("Sessão lotada!")
+        return
+    # Solicita a idade do cliente
+    idade = ler_inteiro("Idade do cliente: ")
+    # Verifica se o cliente atende à classificação indicativa
+    if idade < filme["classificacao"]:
+        print("Venda bloqueada: filme para maiores de",
+              filme["classificacao"], "anos.")
+        return
+    # Exibe o mapa de assentos para o cliente
+    mostrar_mapa_assentos(ocupados)
+    # Solicita um assento até que seja escolhido um disponível
+    while True:
+        assento = ler_inteiro("Escolha o assento: ")
+        # Verifica se o número do assento é válido
+        if assento < 1 or assento > CAPACIDADE:
+            print("Assento inválido!")
+            continue
+        # Verifica se o assento já está ocupado
+        elif assento in ocupados:
+            print("Assento já ocupado!")
+            continue
+        else:
+            break
+    # Solicita o tipo de ingresso: inteira ou meia
+    tipo = ler_opcao("Ingresso inteira ou meia? (I/M): ", ("I", "M"))
+    # Pergunta se o dia da compra é promocional
+    dia_promocional = input("Hoje é terça-feira? (S/N): ")
+    # Transforma a resposta em um valor verdadeiro ou falso
+    if dia_promocional == "S":
+        dia_promocional = True
+    else:
+        dia_promocional = False
+    # Calcula o preço do ingresso conforme o tipo e a promoção
+    valor = calcular_preco(tipo=tipo, dia_promocional=dia_promocional)
+    # Adiciona o assento ao conjunto de assentos ocupados
+    ocupados.add(assento)
+    # Define o ID da nova venda
+    if len(vendas) == 0:
+        id_venda = 1
+    else:
+        # Obtém o primeiro ID como referência
+        maior_id = vendas[0]["id"]
+        # Percorre as vendas para encontrar o maior ID registrado
+        for venda in vendas:
+            if venda["id"] > maior_id:
+                maior_id = venda["id"]
+        # Gera o próximo ID disponível
+        id_venda = maior_id + 1
+    # Cria um dicionário com os dados da nova venda
+    nova_venda = {
+        "id": id_venda,
+        "codigo_filme": codigo,
+        "titulo": filme["titulo"],
+        "sessao": sessao,
+        "assento": assento,
+        "tipo": tipo,
+        "valor": valor
+    }
+    # Adiciona a nova venda à lista de vendas
+    vendas.append(nova_venda)
+    # Exibe o comprovante da compra
+    print("====== COMPROVANTE ======")
+    print("ID da venda:", id_venda)
+    print("Filme:", filme["titulo"])
+    print("Sessão:", sessao)
+    print("Assento:", assento)
+    print("Tipo:", "Inteira" if tipo == "I" else "Meia")
+    print(f"Valor: R$ {valor:.2f}")
+# ========== CANCELAMENTO ==========
+def cancelar_venda():
+    print("====== CANCELAR INGRESSO ======")
+    # Solicita o ID da venda que será cancelada
+    id_venda = ler_inteiro("ID da venda: ")
+    venda_encontrada = None
+    # Percorre a lista para localizar a venda pelo ID
+    for venda in vendas:
+        if venda["id"] == id_venda:
+            venda_encontrada = venda
+            break
+    # Verifica se a venda foi encontrada
+    if venda_encontrada is None:
+        print("Venda não encontrada!")
+        return
+    # Localiza o filme relacionado à venda
+    filme = buscar_filme(venda_encontrada["codigo_filme"])
+    # Libera o assento que estava ocupado
+    if filme is not None:
+        filme["ocupados"][venda_encontrada["sessao"]].discard(
+            venda_encontrada["assento"]
+        )
+    # Remove o registro da venda da lista
+    vendas.remove(venda_encontrada)
+    # Exibe a confirmação e os dados do cancelamento
+    print("Venda cancelada com sucesso!")
+    print("Filme:", venda_encontrada["titulo"])
+    print("Assento liberado:", venda_encontrada["assento"])
+    print(f"Valor cancelado: R$ {venda_encontrada['valor']:.2f}")
   else:
     print("Escolha inválida!! Tente novamente...") #para caso o usuário escolher qualquer número diferente do que está sendo sugerido
 
