@@ -1,5 +1,3 @@
-# GISELY ROCHA:
-
 PRECO_INTEIRA = 32.00          # valor da sua variante
 CAPACIDADE = 50                # valor da sua variante
 CLASSIFICACOES_VALIDAS = (0, 10, 12, 14, 16, 18)   # 0 = Livre
@@ -22,7 +20,7 @@ filmes = [
 
 vendas = []   # cada venda será um dictionary
 
-# funçao para listar filmes
+# # GISELY ROCHA:
 def listar_filmes():    # organiza os títulos em ordem alfabética
     filmes_ord = sorted(filmes, key = lambda filme: filme["titulo"])
     for filme in filmes_ord:    # percorre a lista de filmes
