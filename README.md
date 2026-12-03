@@ -46,6 +46,79 @@ Juan Felipe - funções: relatorio_bilheteria(), bomboniere()
 
 ## Exemplo de uso
 
+========== CINERECIFE ==========
+1 - Listar filmes em cartaz
+2 - Cadastrar filmes
+3 - Remover filme
+4 - Buscar filme por gênero
+5 - Comprar ingresso
+6 - Cancelar ingresso
+7 - Bomboniere
+8 - Relatório do cinema
+0 - Sair
+Escolha uma opção: 1
+------------------------------
+Código: 104
+Título Frevo no Pé
+Gênero Comédia
+Classificação 0
+Duração 1h28min
+Sessão 13:00
+Assentos disponíveis 36
+Sessão 16:00
+Assentos disponíveis 36
+------------------------------
+Código: 101
+Título Maré Alta no Capibaribe
+Gênero Drama
+Classificação 12
+Duração 1h50min
+Sessão 14:00
+Assentos disponíveis 36
+Sessão 19:00
+Assentos disponíveis 36
+------------------------------
+Código: 103
+Título O Segredo do Casarão
+Gênero Terror
+Classificação 16
+Duração 1h42min
+Sessão 21:00
+Assentos disponíveis 36
+------------------------------
+Código: 105
+Título Perdidos em Marte
+Gênero Ficção Científica
+Classificação 12
+Duração 2h24min
+Sessão 16:00
+Assentos disponíveis 36
+Sessão 19:00
+Assentos disponíveis 36
+------------------------------
+Código: 102
+Título Robôs do Sertão
+Gênero Ficção científica
+Classificação 10
+Duração 1h35min
+Sessão 15:30
+Assentos disponíveis 36
+Sessão 18:00
+Assentos disponíveis 36
+Sessão 20:30
+Assentos disponíveis 36
+
+========== CINERECIFE ==========
+1 - Listar filmes em cartaz
+2 - Cadastrar filmes
+3 - Remover filme
+4 - Buscar filme por gênero
+5 - Comprar ingresso
+6 - Cancelar ingresso
+7 - Bomboniere
+8 - Relatório do cinema
+0 - Sair
+Escolha uma opção: 
 
 ## Maior dificuldade e como resolvi
 - Gisely e Letícia: A nossa maior dificuldade foi na função de .lower(), que serve para converter todas as letras maiúsculas de um string em um letras minuúsculas e retorna uma nova string sem alterar a string original. Além disso, uma outra dificuldade foi a indentação adequada na hora da montagem do código, mas quando revisamos nossa parte, conseguimos corrigir os erros. Assim como na função .lower(), precisamos consultar anotações para poder adicioná-la corretamente.
