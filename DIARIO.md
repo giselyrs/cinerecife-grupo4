@@ -18,6 +18,6 @@
 - Como resolvi: Atentei aos pdfs das aulas anteriores, observei a estrutura e desenvolvi.
 
 ## 02/12 - 16h34 - Gisely Rocha e Letícia Rocha
-- O que fizemos: Adicionamos a parte de remover e pesquisar filmes por gênero.
-- Erro ou dificuldade:
-- Como resolvemos:
+- O que fizemos: Adicionamos a parte de remover e pesquisar filmes por gênero. Utilizando as funções do último código.
+- Erro ou dificuldade: Entender o funcionamento e a estrutura do ".lower", houveram erros por conta da identação.
+- Como resolvemos: Houve pesquisa e prática para compreender o ".lower", o "remove()" e o "lamda" utilizado no código, justamente como uma pequena função para comparar os gêneros.
