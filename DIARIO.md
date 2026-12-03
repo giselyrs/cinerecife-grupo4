@@ -21,3 +21,8 @@
 - O que fizemos: Adicionamos a parte de remover e pesquisar filmes por gênero. Utilizando as funções do último código.
 - Erro ou dificuldade: Entender o funcionamento e a estrutura do ".lower", houveram erros por conta da identação.
 - Como resolvemos: Houve pesquisa e prática para compreender o ".lower", o "remove()" e o "lamda" utilizado no código, justamente como uma pequena função para comparar os gêneros.
+
+## 03/12 - 0h03 - Juan Felipe
+- O que fiz: Bomboniere e relatório de vendas.
+- Erro ou dificuldade: O desconto quando se tem pipoca e refrigerante.
+- Como resolvi: Criei um set (a parte da bomboniere) e pesquisei para entender a estrutura do relatório.
