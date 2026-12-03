@@ -20,7 +20,7 @@ filmes = [
 
 vendas = []   # cada venda será um dictionary
 
-# # GISELY ROCHA:
+# GISELY ROCHA:
 def listar_filmes():    # organiza os títulos em ordem alfabética
     filmes_ord = sorted(filmes, key = lambda filme: filme["titulo"])
     for filme in filmes_ord:    # percorre a lista de filmes
